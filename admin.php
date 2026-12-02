@@ -1551,9 +1551,12 @@ $textday
         file_put_contents('cronbot/info', $data);
     }
 } elseif ($datain == "cancel_sendmessage") {
-    file_put_contents('users.json', json_encode(array()));
-    unlink('cronbot/users.json');
-    unlink('cronbot/info');
+    // Use absolute queue paths; old relative path wrote to an unrelated file.
+    foreach ([__DIR__ . '/cronbot/users.json', __DIR__ . '/cronbot/info'] as $broadcastFile) {
+        if (is_file($broadcastFile)) {
+            @unlink($broadcastFile);
+        }
+    }
     deletemessage($from_id, $message_id);
     sendmessage($from_id, "📌 ارسال پیام لغو گردید.", null, 'HTML');
 }
