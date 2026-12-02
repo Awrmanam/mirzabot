@@ -7,6 +7,9 @@ on:
       - 'tools/install_message_tools_nogit.sh'
       - 'tools/upgrade_message_tools_premium_nogit.sh'
       - 'tools/upgrade_message_tools_green_nogit.sh'
+      - 'cronbot/sendmessage_safe_cli.php'
+      - 'admin.php'
+      - 'tools/repair_broadcast_nogit.sh'
       - '.github/workflows/mirza-message-tools.yml'
   pull_request:
     branches: [rebecca-support]
@@ -33,6 +36,7 @@ jobs:
           bash -n tools/install_message_tools_nogit.sh
           bash -n tools/upgrade_message_tools_premium_nogit.sh
           bash -n tools/upgrade_message_tools_green_nogit.sh
+          bash -n tools/repair_broadcast_nogit.sh
       - name: PHP syntax checks
         run: |
           php -l index.php
@@ -41,6 +45,8 @@ jobs:
           php -l mirza_premium_post_buttons.php
           php -l mirza_message_tools_install.php
           php -l cronbot/mirza_message_tools_cleanup.php
+          php -l cronbot/sendmessage_safe_cli.php
+          php -l admin.php
           php -l tests/message_tools_smoke.php
       - name: No-network smoke tests
         run: php tests/message_tools_smoke.php
